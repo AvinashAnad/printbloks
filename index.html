@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintBloks — Data, AI & Platform Engineering</title>
+  <meta name="description"
+    content="PrintBloks architects and leads enterprise data, AI and platform engineering: Azure, AKS, Databricks, MLOps and governed agentic AI." />
+  <meta name="keywords"
+    content="Data Engineer, MLOps, DataOps, Agentic AI, MCP, RAG, Multi-Agent Systems, Azure, Airflow, Kubernetes, Databricks, Python" />
+  <meta name="author" content="PrintBloks" />
+  <link rel="canonical" href="https://www.printbloks.com/" />
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Source Serif 4";
+      src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Source Serif 4";
+      src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #eef2f6;
+      --surface: #ffffff;
+      --ink: #0e1b2e;
+      --slate: #4f5e72;
+      --line: #cbd5e1;
+      --cobalt: #2747d8;
+      --cobalt-deep: #1b34a8;
+      --cobalt-tint: #dfe5fb;
+      --ink-line: #2a3a52;
+      --ink-muted: #a9b6c8;
+      --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --wrap: min(1160px, calc(100% - 32px));
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--sans);
+      margin: 0;
+      color: inherit;
+    }
+
+    p {
+      margin: 0 0 1.1em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: var(--wrap);
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      background: var(--cobalt);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      z-index: 50;
+      font-family: var(--sans);
+    }
+
+    .skip:focus {
+      top: 12px;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(238, 242, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-stretch: 118%;
+      font-size: 1.05rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      border-bottom-color: var(--cobalt);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-areas:
+        "name photo"
+        "text photo";
+      grid-template-rows: auto 1fr;
+      column-gap: 56px;
+      align-items: start;
+    }
+
+    .hero-grid h1 {
+      grid-area: name;
+    }
+
+    .hero-text {
+      grid-area: text;
+    }
+
+    .portrait {
+      grid-area: photo;
+      margin-top: 12px;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      font-stretch: 125%;
+      font-size: clamp(3.4rem, 8.6vw, 7.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      margin-bottom: 32px;
+    }
+
+    .role {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-stretch: 112%;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      letter-spacing: -0.01em;
+      color: var(--cobalt);
+      margin: -8px 0 14px;
+    }
+
+    .scope {
+      list-style: none;
+      margin: 56px 0 0;
+      text-align: center;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--slate);
+    }
+
+    .scope li {
+      border-top: 2px solid var(--ink);
+      padding-top: 12px;
+    }
+
+    .scope strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      line-height: 1.5;
+      max-width: 44ch;
+      color: var(--slate);
+      margin-bottom: 32px;
+    }
+
+    .hero-sub strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color .15s, color .15s, border-color .15s;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-deep);
+    }
+
+    .btn-outline {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-small {
+      min-height: 38px;
+      padding: 0 16px;
+      font-size: 0.9rem;
+    }
+
+    .portrait {
+      margin: 0;
+      position: relative;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: 50% 20%;
+      border-radius: 14px;
+      background: var(--line);
+    }
+
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 1.5px solid var(--cobalt);
+      border-radius: 14px;
+      z-index: -1;
+    }
+
+    /* ── DAG strip ── */
+    .dag {
+      margin-top: 64px;
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dag-caption {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+
+    .dag-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .dag svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .dag .edge {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 1.6;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 0;
+    }
+
+    .dag .node rect {
+      fill: var(--surface);
+      stroke: var(--ink);
+      stroke-width: 1.4;
+    }
+
+    .dag .node.end rect {
+      fill: var(--cobalt);
+      stroke: var(--cobalt);
+    }
+
+    .dag .node text {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      fill: var(--ink);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .dag .node.end text {
+      fill: #fff;
+    }
+
+    .dag .node rect.harness-box {
+      fill: var(--cobalt-tint);
+      stroke: var(--cobalt);
+      stroke-width: 1.4;
+      stroke-dasharray: 6 5;
+    }
+
+    .dag .node text.harness-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--cobalt-deep);
+    }
+
+    .dag .node text.harness-note {
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--cobalt-deep);
+    }
+
+    .dag .rail-line {
+      stroke: var(--ink);
+      stroke-width: 3;
+    }
+
+    .dag .node text.rail-text {
+      text-anchor: start;
+      font-size: 14px;
+      font-weight: 500;
+      fill: var(--slate);
+    }
+
+    .dag .port {
+      fill: var(--cobalt);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dag.play .edge {
+        stroke-dashoffset: 400;
+        animation: draw 0.7s ease-out forwards;
+      }
+
+      .dag.play .node {
+        opacity: 0;
+        animation: appear 0.4s ease-out forwards;
+      }
+
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes appear {
+        to {
+          opacity: 1;
+        }
+      }
+    }
+
+    /* ── Sections ── */
+    section.block {
+      padding: 96px 0;
+    }
+
+    .block-head {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 56px;
+      margin-bottom: 48px;
+      align-items: baseline;
+    }
+
+    .block-head h2 {
+      font-weight: 750;
+      font-stretch: 112%;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .block-head p {
+      color: var(--slate);
+      margin: 0;
+      max-width: 52ch;
+    }
+
+    .rule {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+
+    /* About */
+    .about-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+
+    .about-text {
+      max-width: 62ch;
+    }
+
+    .about-text .lead {
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+
+    .about-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .certs {
+      margin-top: 64px;
+    }
+
+    .certs h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .certs ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 32px;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+    }
+
+    .certs li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .certs li::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--cobalt);
+      transform: translateY(-1px);
+    }
+
+    /* Skills */
+    .skills {
+      background: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px 56px;
+    }
+
+    .skill-group h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chips li {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+    }
+
+    .chips.ai li {
+      background: var(--cobalt-tint);
+      border-color: #b9c6f5;
+      color: var(--cobalt-deep);
+    }
+
+    /* Work */
+    .work-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 56px;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .work-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-item h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-stretch: 108%;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .work-context {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--slate);
+      margin: 0;
+    }
+
+    .work-context span {
+      display: block;
+    }
+
+    .work-body p {
+      max-width: 64ch;
+    }
+
+    .work-body .chips {
+      margin-top: 4px;
+    }
+
+    .work-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .project {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 14px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 280px;
+    }
+
+    .project h3 {
+      font-weight: 800;
+      font-stretch: 125%;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .project p {
+      color: var(--ink-muted);
+      margin-bottom: auto;
+      padding-bottom: 28px;
+    }
+
+    .project .btn {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .project .btn:hover {
+      background: var(--cobalt-tint);
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .contact .block-head p {
+      color: var(--ink-muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-list {
+      margin: 0;
+      font-family: var(--sans);
+    }
+
+    .contact-list div {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--ink-line);
+    }
+
+    .contact-list div:last-child {
+      border-bottom: 1px solid var(--ink-line);
+    }
+
+    .contact-list dt {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-list dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-list a {
+      text-decoration-color: rgba(255, 255, 255, .35);
+      text-underline-offset: 4px;
+    }
+
+    .contact-list a:hover {
+      text-decoration-color: #fff;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--cobalt);
+      background: #fff;
+    }
+
+    #form-msg {
+      display: none;
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--cobalt);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--ink-line);
+    }
+
+    .foot nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .foot a {
+      color: #fff;
+      text-underline-offset: 4px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+
+      .block-head,
+      .about-cols,
+      .work-item,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .skill-groups,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .certs ul {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      section.block {
+        padding: 72px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "name"
+          "photo"
+          "text";
+        grid-template-rows: auto;
+      }
+
+      .portrait {
+        margin: 0 0 40px;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 16px 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 1.05rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-sub {
+        font-size: 1.15rem;
+      }
+
+      .scope {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 40px;
+      }
+
+      .project {
+        padding: 28px;
+        min-height: 0;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+      .contact-list div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .certs ul {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        max-width: 300px;
+      }
+
+      .portrait::after {
+        inset: 10px -10px -10px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap bar">
+      <a href="#hero" class="logo">PrintBloks</a>
+      <nav aria-label="Main">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <h1>Print<br />Bloks</h1>
+          <div class="hero-text">
+            <p class="role">Data, AI &amp; Platform Engineering</p>
+            <p class="hero-sub">
+              I architect and lead enterprise data and AI platforms end to end, from design
+              decisions to production, across Azure, AKS, Airflow, Databricks, MLOps and agentic AI.
+            </p>
+            <div class="actions">
+              <a href="#contact" class="btn btn-primary">Get in touch</a>
+              <a href="#work" class="btn btn-outline">View work</a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <img src="assets/printbloks-logo.png" alt="PrintBloks logo" width="392" height="392" />
+          </figure>
+        </div>
+        <ul class="scope">
+          <li><strong>Architecture to production</strong>Owns the design, delivery and operation of each platform</li>
+          <li><strong>Enterprise scale</strong>Multi-country platforms in banking and global consumer goods</li>
+          <li><strong>Governed AI</strong>Agents that run inside security and governance guardrails</li>
+        </ul>
+
+        <div class="dag" id="dag">
+          <p class="dag-caption">How the platforms I build fit together</p>
+          <div class="dag-scroll">
+            <svg viewBox="0 0 1160 270" role="img"
+              aria-label="Platform diagram: enterprise data flows through pipelines and a lakehouse into a governed catalog, then into MLOps and LLM services, which feed agent orchestration inside the AI Harness Governance boundary. Everything runs on Azure AKS with GitOps, observability and SRE.">
+              <g class="harness node" style="animation-delay:1.35s">
+                <rect class="harness-box" x="852" y="30" width="304" height="140" rx="18" />
+                <text class="harness-label" x="1004" y="52">AI Harness Governance</text>
+                <text class="harness-note" x="1004" y="150">sandbox, permissions, guardrails, approvals</text>
+              </g>
+              <g class="edges">
+                <path class="edge" style="animation-delay:0.25s" d="M165 100 C185 100 185 100 205 100" /><path class="edge" style="animation-delay:0.55s" d="M395 100 C415 100 415 100 435 100" /><path class="edge" style="animation-delay:0.85s" d="M610 100 C630 100 630 50 650 50" /><path class="edge" style="animation-delay:0.85s" d="M610 100 C630 100 630 150 650 150" /><path class="edge" style="animation-delay:1.15s" d="M800 50 C835 50 835 100 870 100" /><path class="edge" style="animation-delay:1.15s" d="M800 150 C835 150 835 100 870 100" />
+              </g>
+              <g class="node" style="animation-delay:0s"><rect x="0" y="78" width="165" height="44" rx="22" /><text x="82.5" y="100">Enterprise data</text></g><g class="node" style="animation-delay:0.3s"><rect x="205" y="78" width="190" height="44" rx="22" /><text x="300" y="100">Pipelines + lakehouse</text></g><g class="node" style="animation-delay:0.6s"><rect x="435" y="78" width="175" height="44" rx="22" /><text x="522.5" y="100">Governed catalog</text></g><g class="node" style="animation-delay:0.9s"><rect x="650" y="28" width="150" height="44" rx="22" /><text x="725" y="50">MLOps</text></g><g class="node" style="animation-delay:0.9s"><rect x="650" y="128" width="150" height="44" rx="22" /><text x="725" y="150">LLM services</text></g><g class="node end" style="animation-delay:1.2s"><rect x="870" y="78" width="280" height="44" rx="22" /><text x="1010" y="100">Agent orchestration</text></g>
+              <g class="node rail" style="animation-delay:1.5s">
+                <line class="rail-line" x1="0" y1="214" x2="1156" y2="214" />
+                <text class="rail-text" x="0" y="246">Runs on Azure AKS with GitOps, observability and SRE practices</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>About</h2>
+        </div>
+        <div class="about-cols">
+          <div class="about-text">
+            <p class="lead">Data, AI &amp; Platform Engineer designing, building, and operating cloud-native data platforms at scale, now extending that experience into agentic AI platform architecture.</p>
+            <p>My work focuses on Azure-based data ecosystems — Airflow orchestration on AKS, Databricks, and metadata-driven pipelines supporting multi-country, enterprise workloads. I care deeply about reliability, cost efficiency, and operational simplicity in production systems.</p>
+          </div>
+          <div class="about-text">
+            <p>Over the years I've helped teams move from tightly coupled ETL systems to modular, scalable platforms with strong automation, observability, and governance — working closely with data scientists, product teams, and business stakeholders to deliver dependable analytics and MLOps pipelines.</p>
+            <p>My work aligns best with organisations building long-lived platforms that require careful design, collaboration, and steady engineering discipline at scale.</p>
+            <p>Recently, I have been extending that platform experience into agentic AI architecture: LLM internals, MCP-based tool invocation, structured planning, RAG and memory systems, multi-agent DAGs, browser automation, and desktop agents. The focus is practical platform design rather than isolated model experiments.</p>
+            <div class="about-links">
+              <a href="https://www.linkedin.com/in/avinashanad/" target="_blank" rel="noopener"
+                class="btn btn-outline btn-small">LinkedIn</a>
+              <a href="https://github.com/AvinashAnad" target="_blank" rel="noopener"
+                class="btn btn-outline btn-small">GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="certs">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Databricks Certified ETL Professional</li>
+            <li>Databricks Certified AI Professional</li>
+            <li>HackerRank SQL Professional</li>
+            <li>HackerRank Python Professional</li>
+            <li>Certified Scrum Product Owner (CSPO)</li>
+            <li>Certified Scrum Master (CSM)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="block skills">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Technical skills</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Cloud &amp; infrastructure</h3>
+            <ul class="chips">
+              <li>Azure</li>
+              <li>AWS</li>
+              <li>Kubernetes (AKS)</li>
+              <li>Docker</li>
+              <li>Terraform</li>
+              <li>Helm</li>
+              <li>JFrog</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Data &amp; ML platforms</h3>
+            <ul class="chips">
+              <li>Airflow</li>
+              <li>Databricks</li>
+              <li>Palantir Foundry</li>
+              <li>Azure Data Factory</li>
+              <li>Delta Lake</li>
+              <li>Unity Catalogue</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Languages &amp; frameworks</h3>
+            <ul class="chips">
+              <li>Python</li>
+              <li>PySpark / Spark SQL</li>
+              <li>SQL / T-SQL</li>
+              <li>R</li>
+              <li>Git / CI/CD</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Agentic AI &amp; automation</h3>
+            <ul class="chips ai">
+              <li>LLM Internals</li>
+              <li>Transformer Architecture</li>
+              <li>MCP Tooling</li>
+              <li>ReACT Planning</li>
+              <li>Modern RAG</li>
+              <li>Multi-Agent DAGs</li>
+              <li>Playwright Agents</li>
+              <li>Computer Use Agents</li>
+              <li>AI Harness Governance</li>
+              <li>Enterprise Scalable AI Applications</li>
+            </ul>
+          </div>
+          <div class="skill-group" style="grid-column:1/-1">
+            <h3>Crypto</h3>
+            <ul class="chips">
+              <li>Bitcoin Mining</li>
+              <li>Validator Nodes</li>
+              <li>Block Production</li>
+              <li>Node Operations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section id="work" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Selected work</h2>
+        </div>
+
+        <article class="work-item">
+          <div>
+            <h3>Agent orchestration</h3>
+            <p class="work-context"><span>Secured by AI Harness Governance</span></p>
+          </div>
+          <div class="work-body">
+            <p>
+              A multi-agent DAG orchestrator that plans, coordinates and executes work across
+              agents, and the implementation behind it. Every agent runs inside AI Harness
+              Governance, one security layer that brings together sandboxed tool execution,
+              scoped permissions, input and output guardrails, human approval gates and a full
+              audit trail.
+            </p>
+            <ul class="chips ai">
+              <li>Multi-Agent DAGs</li>
+              <li>Plan</li>
+              <li>Coordinate</li>
+              <li>Execute</li>
+              <li>Sandboxing</li>
+              <li>Guardrails</li>
+              <li>Human approvals</li>
+            </ul>
+            <div class="work-links">
+              <a href="https://github.com/AvinashAnad/multi-agent-dag-orchestrator" target="_blank" rel="noopener"
+                class="btn btn-outline btn-small">View repository</a>
+              <a href="https://github.com/AvinashAnad/MyCoder" target="_blank" rel="noopener"
+                class="btn btn-outline btn-small">Explore MyCoder</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div>
+            <h3>A foundation for data and AI at scale</h3>
+            <p class="work-context"><span>Enterprise</span><span>Data &amp; AI platform architecture</span></p>
+          </div>
+          <div class="work-body">
+            <p>
+              End-to-end application delivery for revenue growth management and forecasting,
+              supported by Azure AKS, DataOps, AIOps and SRE practices. Design, development and
+              deployment across ingress, frontend, backend and processing engines. Platform work
+              spans AKS, GitOps, DataOps, AIOps, shared networking, Istio, Imperva WAF and
+              autoscaling. AI services integrate retrieval, enterprise APIs, human approvals and
+              evaluation, with identity, deployment and observability shared as platform capabilities.
+            </p>
+            <ul class="chips">
+              <li>Azure AKS</li>
+              <li>SPN / RBAC</li>
+              <li>Azure OpenAI</li>
+              <li>GitOps</li>
+              <li>Imperva</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div>
+            <h3>Governance across platforms</h3>
+            <p class="work-context"><span>Enterprise</span><span>Banking data architecture</span></p>
+          </div>
+          <div class="work-body">
+            <p>
+              Banking data architecture connecting Palantir Foundry and Databricks Unity Catalog,
+              covering a banking digital twin and ESG creditworthiness workflows. Integrated
+              cataloguing, metadata and lineage, with data quality, access controls and unit
+              testing embedded in PySpark pipelines.
+            </p>
+            <ul class="chips">
+              <li>Palantir Foundry</li>
+              <li>Databricks Unity Catalog</li>
+              <li>PySpark</li>
+              <li>ESG</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Live projects -->
+    <section id="projects" class="block" style="padding-top:0">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Live projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project">
+            <h3>MyTrader</h3>
+            <p>My independent trading application.</p>
+            <a href="https://mytrader.printbloks.com" target="_blank" rel="noopener" class="btn">Open MyTrader</a>
+          </article>
+          <article class="project">
+            <h3>MyGPT</h3>
+            <p>My independent AI application.</p>
+            <a href="https://mygpt.printbloks.com" target="_blank" rel="noopener" class="btn">Open MyGPT</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="block contact">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Get in touch</h2>
+        </div>
+        <div class="contact-grid">
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:avinashanad@gmail.com">avinashanad@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+971509306639">+971 50 930 6639</a></dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/avinashanad/" target="_blank" rel="noopener">linkedin.com/in/avinashanad</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/AvinashAnad" target="_blank" rel="noopener">github.com/AvinashAnad</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Dubai, UAE</dd>
+            </div>
+          </dl>
+
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/moqpylwr" method="POST">
+            <input type="hidden" name="_subject" value="New message from printbloks.com" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="_next" value="https://www.printbloks.com/#contact" />
+            <div class="form-group">
+              <label for="f-name">Name</label>
+              <input id="f-name" type="text" name="name" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" name="_replyto" placeholder="your@email.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="f-msg">Message</label>
+              <textarea id="f-msg" name="message" placeholder="What would you like to discuss?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start">Send message</button>
+            <p id="form-msg">Thanks! I'll be in touch soon.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 PrintBloks</span>
+      <nav aria-label="Footer">
+        <a href="assets/Avinash-Anad-Resume.docx">Data &amp; AI Architect</a>
+        <a href="https://avinashanad.science">avinashanad.science</a>
+        <a href="https://www.printbloks.com" target="_blank" rel="noopener">printbloks</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Draw the pipeline diagram once on load
+    document.getElementById('dag').classList.add('play');
+
+    // Thank-you message after Formspree redirects back to #contact
+    if (window.location.hash === '#contact') {
+      document.getElementById('form-msg').style.display = 'block';
+    }
+
+    // Mobile menu
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+    }));
+
+    // Highlight the current section in the nav
+    const navAnchors = [...links.querySelectorAll('a')];
+    const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href')));
+    const onScroll = () => {
+      let current = null;
+      sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+
+</html>
